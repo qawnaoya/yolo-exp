@@ -1,0 +1,46 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Environment variables (copy from .env.example)
+.env
+
+# Datasets
+data/*
+!data/.gitkeep
+
+# Training outputs
+outputs/*
+!outputs/.gitkeep
+runs/
+
+# MLflow (local tracking DB / artifacts)
+mlflow/*
+!mlflow/.gitkeep
+!mlflow/artifacts/
+mlflow/artifacts/*
+!mlflow/artifacts/.gitkeep
+mlruns/
+mlartifacts/
+
+# Model weights / exports (auto-downloaded pretrained weights included)
+*.pt
+*.pth
+*.onnx
+*.engine
+*.torchscript
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Tools
+.ruff_cache/
+.vscode/
+.idea/

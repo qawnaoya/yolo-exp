@@ -1,0 +1,11 @@
+{
+    "project_name": "YOLO Experiment",
+    "project_slug": "{{ cookiecutter.project_name.lower().replace(' ', '-').replace('_', '-') }}",
+    "module_name": "{{ cookiecutter.project_slug.replace('-', '_') }}",
+    "description": "YOLO experiments tracked with MLflow",
+    "python_version": "3.12",
+    "torch_backend": ["cu132", "cu130", "cu126", "cpu"],
+    "yolo_model": "yolo11n.pt",
+    "mlflow_experiment_name": "{{ cookiecutter.project_slug }}",
+    "_copy_without_render": ["notebooks/*.ipynb"]
+}

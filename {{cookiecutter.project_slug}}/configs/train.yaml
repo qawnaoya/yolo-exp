@@ -1,0 +1,15 @@
+# Ultralytics train arguments: https://docs.ultralytics.com/modes/train/#train-settings
+model: {{ cookiecutter.yolo_model }}
+data: coco8.yaml   # replace with your dataset yaml (e.g. data/my_dataset.yaml)
+epochs: 100
+imgsz: 640
+{%- if cookiecutter.torch_backend == "cpu" %}
+device: cpu        # "cpu" for CPU, 0 for first GPU
+batch: 8           # smaller batch for CPU
+workers: 2
+{%- else %}
+device: 0          # "cpu" for CPU, 0 for first GPU
+batch: 16
+workers: 4         # keep small on Windows
+{%- endif %}
+seed: 0

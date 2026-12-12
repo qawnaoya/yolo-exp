@@ -1,0 +1,43 @@
+[project]
+name = "{{ cookiecutter.project_slug }}"
+version = "0.1.0"
+description = "{{ cookiecutter.description }}"
+readme = "README.md"
+requires-python = ">={{ cookiecutter.python_version }}"
+dependencies = [
+    "ultralytics>=8.3",
+    "mlflow>=3.0",
+    "torch>=2.6",
+    "torchvision>=0.21",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=6.29",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "{{ cookiecutter.module_name }}"
+
+# PyTorch は PyPI 版だと Windows で CPU 版になるため、専用 index から取得する。
+# CUDA バージョンを変えたい場合は url の末尾 (cu132 など) を書き換えて `uv lock` し直す。
+# 古い GPU / ドライバ (CUDA 13 非対応) の場合は cu126 を使う。
+[tool.uv.sources]
+torch = [{ index = "pytorch", marker = "sys_platform != 'darwin'" }]
+torchvision = [{ index = "pytorch", marker = "sys_platform != 'darwin'" }]
+
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/{{ cookiecutter.torch_backend }}"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py{{ cookiecutter.python_version.replace('.', '') }}"
